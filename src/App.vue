@@ -1,33 +1,42 @@
-
 <template>
-  <h1>Hello world {{name}}</h1>
+  <div>
+    <NavigationComponent></NavigationComponent>
 
-  <p v-if="professor">User is professor</p>
-  <p v-else>User is not professor</p>
-  <p v-if="age>=18">User is 18+</p>
-  <p v-else>User is not 18+</p>
+    <div v-for="(name, index) in classes" :key="index">
+      <ClassInfoComponent :className="name"></ClassInfoComponent>
+    </div>
 
-  <ol>
-    <li v-on:click="deleteClass(singleClass)" v-for="singleClass in classes" :key="singleClass">
-      {{singleClass}}
-    </li>
-  </ol>
+    <ClassInfoComponent :className="'reactjs'"></ClassInfoComponent>
 
-  <form>
-    <input v-model="name" type="text" placeholder="Unesite vase ime" />
-  </form>
+    <h1>Hello world {{ name }}</h1>
 
-  <form @submit.prevent>
-    <input ref="classInputName" v-on:keyup="checkClassNameValidity" type="text" placeholder="Unesite ime kursa" />
-    <input :disabled="disabledClassButton" v-on:click="addClass" type="button" value="Dodajte kurs">
-  </form>
+    <p v-if="professor">User is professor</p>
+    <p v-else>User is not professor</p>
 
-  <button v-on:click="changeUserType">Promeni tip korisnika</button>
+    <p v-if="age >= 18">User is 18+</p>
+    <p v-else>User is not 18+</p>
+
+    <ol>
+      <li v-on:click="deleteClass(singleClass)" v-for="singleClass in classes" :key="singleClass">
+        {{ singleClass }}
+      </li>
+    </ol>
+
+    <form @submit.prevent>
+      <input v-model="name" type="text" placeholder="Unesite vase ime" />
+    </form>
+  </div>
 </template>
 
 <script>
+import NavigationComponent from './components/Navigation.vue'
+import ClassInfoComponent from './components/classInfo.vue'
+
 export default {
-  name: "App",
+  components: {
+    NavigationComponent,
+    ClassInfoComponent
+  },
   data() {
     return {
       name: "Toma",
@@ -49,24 +58,7 @@ export default {
     },
     addClass() {
       const className = this.$refs.classInputName.value;
-
-
-
       this.classes.push(className);
-
-    },
-    checkClassNameValidity() {
-      const className = this.$refs.classInputName.value;
-      const courses = this.classes.map(val => val.toLowerCase());
-      const courseName = className.toLowerCase();
-
-      if (className.trim() === "") {
-        this.disabledClassButton = true;
-      } else {
-
-
-        this.disabledClassButton = courses.includes(courseName);
-      }
     }
   }
 }
